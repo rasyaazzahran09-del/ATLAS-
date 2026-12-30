@@ -1,3 +1,4 @@
+
 # atlascode
 
 <p align="center">
@@ -52,9 +53,6 @@
 
 ## Jalankan di VPS (via Termius) & di Termux (HP langsung)
 
-> Ganti tulisan `USERNAME-GITHUB-KAMU` / nama repo di semua command dengan
-> punya kamu sendiri. Semua blok command di bawah tinggal copy-paste satu per
-> satu.
 
 ### A. Di VPS — konek pakai aplikasi Termius
 
@@ -75,7 +73,7 @@ export PATH="$HOME/.bun/bin:$PATH"
 **2) Clone & install**
 
 ```bash
-git clone https://github.com/USERNAME-GITHUB-KAMU/atlascode.git
+git clone https://github.com/rasyaazzahran09-del/atlascode.git
 cd atlascode
 chmod +x install.sh start.sh doctor.sh update.sh backup.sh
 ./install.sh
@@ -169,7 +167,7 @@ export PATH="$HOME/.bun/bin:$PATH"
 **2) Clone & install**
 
 ```bash
-git clone https://github.com/USERNAME-GITHUB-KAMU/atlascode.git
+git clone https://github.com/rasyaazzahran09-del/atlascode.git
 cd atlascode
 chmod +x install.sh start.sh doctor.sh update.sh backup.sh
 ./install.sh
@@ -231,7 +229,7 @@ Opsional, agar proses tidak dimatikan Android saat layar terkunci:
 2. Dari folder project yang sudah ada, jalankan:
 
 ```bash
-git remote add origin https://github.com/USERNAME-GITHUB-KAMU/atlascode.git
+git remote add origin https://github.com/rasyaazzahran09-del/atlascode.git
 git branch -M main
 git push -u origin main
 ```
