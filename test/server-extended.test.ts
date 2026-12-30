@@ -28,7 +28,7 @@ beforeAll(async () => {
       const stream = new ReadableStream<Uint8Array>({
         start(controller) {
           if (turn === 1) {
-            controller.enqueue(encoder.encode('data: {"choices":[{"delta":{"tool_calls":[{"index":0,"id":"c1","function":{"name":"bash","arguments":"{\\\"command\\\":\\\"touch gated.txt\\\"}"}}]},"finish_reason":"tool_calls"}]}\n\n'));
+            controller.enqueue(encoder.encode('data: {"choices":[{"delta":{"tool_calls":[{"index":0,"id":"c1","function":{"name":"bash","arguments":"{\\"command\\":\\"touch gated.txt\\"}"}}]},"finish_reason":"tool_calls"}]}\n\n'));
           } else {
             controller.enqueue(encoder.encode('data: {"choices":[{"delta":{"content":"done after approval"}}]}\n\ndata: {"choices":[{"delta":{},"finish_reason":"stop"}]}\n\n'));
           }
