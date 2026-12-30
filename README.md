@@ -1,4 +1,3 @@
-
 # atlascode
 
 <p align="center">
@@ -53,6 +52,9 @@
 
 ## Jalankan di VPS (via Termius) & di Termux (HP langsung)
 
+> Ganti tulisan `rasyaazzahran09-del` / nama repo di semua command dengan
+> punya kamu sendiri. Semua blok command di bawah tinggal copy-paste satu per
+> satu.
 
 ### A. Di VPS — konek pakai aplikasi Termius
 
@@ -222,38 +224,7 @@ Opsional, agar proses tidak dimatikan Android saat layar terkunci:
 `pkg install -y termux-api` lalu jalankan `termux-wake-lock` sebelum
 `./start.sh serve`.
 
-### C. Upload kode ini ke GitHub — sekali saja
 
-1. Di [github.com](https://github.com) buat repo baru (biarkan kosong: jangan
-   centang README/template apa pun).
-2. Dari folder project yang sudah ada, jalankan:
-
-```bash
-git remote add origin https://github.com/rasyaazzahran09-del/atlascode.git
-git branch -M main
-git push -u origin main
-```
-
-   Waktu diminta login:
-
-   ```text
-   username: username GitHub kamu
-   password: Personal Access Token GitHub (bukan password akun)
-   ```
-
-   > Cara buat token: github.com → **Settings** → **Developer settings** →
-   > **Personal access tokens** → **Tokens (classic)** → **Generate**
-   > (centang `repo`).
-
-3. Update berikutnya cukup:
-
-```bash
-git add -A
-git commit -m "update"
-git push
-```
-
----
 
 ## Features
 
