@@ -1,31 +1,64 @@
 # atlascode
 
-> **v0.2 — Multi-provider coding agent.** Atlascode is no longer tied to a single
-> gateway. It ships a modular provider layer (OpenAI, Anthropic, Google Gemini,
-> DeepSeek, Ollama, OpenRouter, 9Router, FreePI/FreeAPI, ZelAPI, and custom
-> OpenAI/Anthropic-compatible endpoints), an interactive approval gateway with
-> a permission engine and shell command policy, nested sub-agents (planner,
+<p align="center">
+  <img src="https://img.shields.io/badge/runtime-Bun%201.3.14%2B-f472b6?style=for-the-badge&logo=bun&logoColor=white" alt="bun" />
+  <img src="https://img.shields.io/badge/providers-OpenAI%20%7C%20Anthropic%20%7C%20Gemini%20%7C%20DeepSeek%20%7C%20Ollama%20%7C%20OpenRouter-6366f1?style=for-the-badge" alt="providers" />
+  <img src="https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Termux-10b981?style=for-the-badge" alt="platform" />
+  <img src="https://img.shields.io/badge/license-MIT-f59e0b?style=for-the-badge" alt="license" />
+</p>
+
+<p align="center">
+  <img src=".github/assets/banner.png" alt="atlascode banner" width="820" />
+</p>
+
+<p align="center">
+  <b>Multi-provider terminal coding agent.</b><br/>
+  OpenAI · Anthropic · Google Gemini · DeepSeek · Ollama · OpenRouter · 9Router · FreePI/FreeAPI · any OpenAI/Anthropic-compatible endpoint
+</p>
+
+<p align="center">
+  <img src=".github/assets/start.gif" alt="atlascode starting up" width="820" />
+</p>
+
+> v0.2 ships a modular provider layer, an interactive approval gateway with a
+> permission engine and shell command policy, nested sub-agents (planner,
 > coder, researcher, explorer, debugger, tester, reviewer, documentation),
 > SQLite-backed sessions with checkpoints/branching/crash recovery, skills
 > (SKILL.md), MCP resources/prompts discovery, a sandbox engine
 > (bubblewrap/docker when available, honestly-labelled restricted mode
 > otherwise), a REPL with slash commands, and an HTTP API + web dashboard.
->
-> **Quick start:** `./install.sh && ./start.sh` — or `bun install && bun run dev`.
-> Full docs: [docs/INSTALL.md](docs/INSTALL.md) · [docs/PROVIDERS.md](docs/PROVIDERS.md) ·
-> [docs/COMMANDS.md](docs/COMMANDS.md) · [docs/SECURITY.md](docs/SECURITY.md) ·
-> [docs/API.md](docs/API.md) · [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) ·
-> [docs/FEATURES.md](docs/FEATURES.md) (what is done and what remains)
+
+**Quick start:** `./install.sh && ./start.sh` — or `bun install && bun run dev`.
+
+📚 Full docs: [docs/INSTALL.md](docs/INSTALL.md) · [docs/PROVIDERS.md](docs/PROVIDERS.md) ·
+[docs/COMMANDS.md](docs/COMMANDS.md) · [docs/SECURITY.md](docs/SECURITY.md) ·
+[docs/API.md](docs/API.md) · [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) ·
+[docs/FEATURES.md](docs/FEATURES.md) (what is done and what remains)
+
+---
+
+## Screenshots
+
+<p align="center">
+  <img src=".github/assets/tui.png" alt="interactive TUI" width="49%" />
+  <img src=".github/assets/picker.png" alt="model / agent picker" width="49%" />
+</p>
+<p align="center">
+  <img src=".github/assets/dashboard.png" alt="web dashboard" width="49%" />
+  <img src=".github/assets/permission-panel.png" alt="permission approval panel" width="49%" />
+</p>
+
+> Taro file screenshot/gif kamu sendiri di `.github/assets/` dengan nama persis
+> di atas (`banner.png`, `start.gif`, `tui.png`, `picker.png`, `dashboard.png`,
+> `permission-panel.png`). Markdown-nya udah kepasang, tinggal drop file aja.
 
 ---
 
 ## Jalankan di VPS (via Termius) & di Termux (HP langsung)
 
-> Repo GitHub proyek ini bernama **ATLAS-**. Ganti tulisan
-> `USERNAME-GITHUB-KAMU` di semua command dengan username GitHub kamu
-> (contoh: kalau username GitHub kamu `budi123`, URL-nya jadi
-> `https://github.com/budi123/ATLAS-.git`). Semua blok command di bawah
-> tinggal copy-paste satu per satu.
+> Ganti tulisan `USERNAME-GITHUB-KAMU` / nama repo di semua command dengan
+> punya kamu sendiri. Semua blok command di bawah tinggal copy-paste satu per
+> satu.
 
 ### A. Di VPS — konek pakai aplikasi Termius
 
@@ -38,8 +71,8 @@ sudo apt-get update -y
 sudo apt-get install -y git curl unzip ca-certificates
 curl -fsSL https://bun.sh/install | bash
 export PATH="$HOME/.bun/bin:$PATH"
-git clone https://github.com/rasyaazzahran09-del/ATLAS-.git
-cd ATLAS-
+git clone https://github.com/USERNAME-GITHUB-KAMU/atlascode.git
+cd atlascode
 chmod +x install.sh start.sh doctor.sh update.sh backup.sh
 ./install.sh
 ```
@@ -61,7 +94,7 @@ Jalankan Atlascode:
 ./start.sh serve                    # dashboard + API (di http://127.0.0.1:4096)
 ./doctor.sh                         # cek runtime, provider, sandbox, error
 ./backup.sh                         # backup config + .env + database session
-cd ATLAS- && git pull && bun install # update ke versi terbaru dari GitHub
+git pull && bun install              # update ke versi terbaru dari GitHub
 ```
 
 Perintah slash baru (ketik di dalam `./start.sh repl`):
@@ -88,7 +121,7 @@ Biar server tetap hidup setelah Termius ditutup, pakai `tmux`:
 ```bash
 sudo apt-get install -y tmux
 tmux new -s atlascode                # masuk sesi tmux
-cd ATLAS- && ./start.sh serve       # jalankan di dalam tmux
+cd atlascode && ./start.sh serve    # jalankan di dalam tmux
 # keluar tanpa mematikan server: tekan Ctrl+B lalu lepas, lalu tekan D
 tmux attach -t atlascode             # masuk lagi kapan saja
 ```
@@ -102,8 +135,8 @@ pkg update -y
 pkg install -y git curl nano
 pkg install -y bun
 export PATH="$HOME/.bun/bin:$PATH"
-git clone https://github.com/rasyaazzahran09-del/ATLAS-.git
-cd ATLAS-
+git clone https://github.com/USERNAME-GITHUB-KAMU/atlascode.git
+cd atlascode
 chmod +x install.sh start.sh doctor.sh update.sh backup.sh
 ./install.sh
 nano .env        # isi API key, contoh barisnya: OPENAI_API_KEY=sk-xxxx
@@ -119,13 +152,13 @@ nano .env        # isi API key, contoh barisnya: OPENAI_API_KEY=sk-xxxx
 Command sehari-hari di Termux (setiap kali buka Termux):
 
 ```bash
-cd ~/ATLAS-
+cd ~/atlascode
 ./start.sh            # TUI interaktif
 ./start.sh repl       # REPL (paling enak di HP): /provider, /model, /sessions, /exit
 ./start.sh serve      # dashboard di http://127.0.0.1:4096 (buka di Chrome HP)
-./doctor.sh           # cek provider & error
-./backup.sh           # backup
-cd ~/ATLAS- && git pull && bun install   # update dari GitHub
+./doctor.sh            # cek provider & error
+./backup.sh            # backup
+git pull && bun install   # update dari GitHub
 ```
 
 Catatan Termux: tidak ada Docker/bubblewrap di Android, jadi Atlascode jalan di
@@ -135,19 +168,14 @@ Opsional, agar proses tidak dimatikan Android saat layar terkunci:
 `pkg install -y termux-api` lalu jalankan `termux-wake-lock` sebelum
 `./start.sh serve`.
 
-### C. Upload kode ini ke GitHub (repo ATLAS-) — sekali saja
+### C. Upload kode ini ke GitHub — sekali saja
 
-> Kode ini sudah di-upload ke **https://github.com/rasyaazzahran09-del/Atlas** —
-> jadi untuk VPS/Termux tinggal `git clone` seperti di bagian A/B. Langkah di
-> bawah hanya perlu kalau kamu mau push update dari komputer lain.
-
-1. Di [github.com](https://github.com) buat repo baru bernama **ATLAS-**
-   (biarkan kosong: jangan centang README/template apa pun).
-2. Dari folder `ATLAS-` yang sudah berisi project ini (hasil download),
-   jalankan:
+1. Di [github.com](https://github.com) buat repo baru (biarkan kosong: jangan
+   centang README/template apa pun).
+2. Dari folder project yang sudah ada, jalankan:
 
 ```bash
-git remote add origin https://github.com/rasyaazzahran09-del/ATLAS-.git
+git remote add origin https://github.com/USERNAME-GITHUB-KAMU/atlascode.git
 git branch -M main
 git push -u origin main
 # username: isi username GitHub kamu
@@ -165,73 +193,47 @@ git push
 ```
 
 ---
-# atlascode (original v0.1 documentation)
-
-A terminal coding agent for the [ZelAI](https://zelapi.web.id) gateway, written in
-TypeScript and running on [Bun](https://bun.sh) with [OpenTUI](https://opentui.com)
-for the interface.
-
-atlascode speaks the gateway's OpenAI-compatible protocol at
-`https://zelapi.web.id/v1` (see <https://zelapi.web.id/docs>): it lists models with
-`GET /models`, streams answers with `POST /chat/completions`, and drives a local
-tool loop (`bash`, file read/write/edit, glob, grep, web fetch, sub-agents) in
-your workspace.
-
-## Contents
-
-1. [Features](#features)
-2. [Requirements](#requirements)
-3. [Install](#install)
-4. [Quickstart](#quickstart)
-5. [First run](#first-run)
-6. [Authentication](#authentication)
-7. [Configuration](#configuration-atlascodejson)
-8. [Models](#models)
-9. [Agents and sub-agents](#agents-and-sub-agents)
-10. [Permissions](#permissions)
-11. [Tools](#tools)
-12. [MCP servers](#mcp-servers)
-13. [Plugins](#plugins)
-14. [Sessions](#sessions)
-15. [Stats, compaction and retries](#stats-compaction-and-retries)
-16. [Interactive UI](#interactive-ui)
-17. [Headless mode](#headless-mode)
-18. [HTTP server](#http-server-atlascode-serve)
-19. [Updating](#updating)
-20. [How it works](#how-it-works)
-21. [Architecture](#architecture)
-22. [Development](#development)
-23. [Troubleshooting](#troubleshooting)
 
 ## Features
 
+- **Multi-provider**: OpenAI, Anthropic, Google Gemini, DeepSeek, Ollama,
+  OpenRouter, 9Router, FreePI/FreeAPI, and any custom OpenAI/Anthropic-compatible
+  endpoint — switch or mix providers per-agent.
 - **Multi-line TUI composer** with `@file` completion, prompt history, and
   Enter to send / Shift+Enter for a new line.
 - **Markdown-rendered assistant replies** (headings, bold, code spans, lists,
   quotes) instead of raw `**` and backticks.
 - **Command palette and leader key** (`Ctrl+P`, `Ctrl+X …`) with searchable
-  dialogs for models, agents, sessions and themes.
+  dialogs for providers, models, agents, sessions and themes.
 - **Agent system**: built-in `build` and `plan` agents, plus any agents you
   define in `atlascode.json`; `Shift+Tab` cycles them.
 - **Sub-agents**: the model (or `/subagent`) can delegate a job to a nested
-  agent with its own context, prompt, tools, model and permissions.
+  agent — planner, coder, researcher, explorer, debugger, tester, reviewer,
+  documentation — with its own context, prompt, tools, model and permissions.
 - **Permission control** per tool family (`ask` / `allow` / `deny`), with an
-  interactive Allow once / Always allow / Deny panel.
+  interactive Allow once / Always allow / Deny panel, backed by a shell
+  command policy engine.
 - **Rich toolset**: shell, file read/write/edit, multi-edit, directory listing,
   glob, grep, web fetch, plus every tool an MCP server exposes.
-- **MCP**: local (stdio) and remote (Streamable HTTP) servers.
+- **MCP**: local (stdio) and remote (Streamable HTTP) servers, with
+  resources/prompts discovery.
+- **Skills** (`SKILL.md`): drop-in instructions the agent can load for a
+  particular kind of task.
+- **Sandbox engine**: bubblewrap/docker isolation when available, an honestly
+  labelled restricted mode otherwise.
 - **Plugins**: TypeScript modules that can add watermark art, prompt
   customization, palette overrides, header/status segments, keybindings,
   commands, tools and event observers.
-- **Sessions**: saved per turn, resumable, forkable, searchable, revertable,
-  with undo/redo.
-- **Stats and compaction**: token usage from the gateway, manual or automatic
+- **Sessions**: SQLite-backed, saved per turn, resumable, forkable,
+  searchable, revertable, with checkpoints/branching/crash recovery and
+  undo/redo.
+- **Stats and compaction**: token usage per provider, manual or automatic
   history compaction.
 - **Resilient networking**: four retries 30 seconds apart for transient
-  gateway failures, and request/header timeouts from config.
-- **Headless mode** (`-p`, stdin piping) and an **HTTP server** (`atlascode serve`)
-  with JSON and SSE turn endpoints.
-- **Dark and light palettes** following the zelapi design tokens.
+  provider failures, and request/header timeouts from config.
+- **Headless mode** (`-p`, stdin piping) and an **HTTP server**
+  (`atlascode serve`) with JSON and SSE turn endpoints, plus a web dashboard.
+- **Dark and light palettes**, fully themeable.
 
 ## Requirements
 
@@ -239,8 +241,10 @@ your workspace.
 - A terminal with truecolor and a TTY for the interactive UI (headless and
   serve modes work without one).
 - Linux or macOS (the tools spawn `bash`; the UI itself is cross-platform).
-- Network access to the ZelAI gateway, or any OpenAI-compatible endpoint via
-  `provider.zelai.options.baseURL`.
+  Android works via Termux in restricted sandbox mode.
+- Network access to whichever provider(s) you configure (OpenAI, Anthropic,
+  Gemini, DeepSeek, Ollama, OpenRouter, or a custom OpenAI/Anthropic-compatible
+  `baseURL`).
 
 ## Install
 
@@ -258,8 +262,8 @@ bun link
 atlascode
 ```
 
-`bun link` only works while `~/.bun/bin` is on `PATH`. For a launcher that works
-in every shell (and after a reboot), put a wrapper on the system path:
+`bun link` only works while `~/.bun/bin` is on `PATH`. For a launcher that
+works in every shell (and after a reboot), put a wrapper on the system path:
 
 ```sh
 cat > /usr/local/bin/atlascode <<EOF
@@ -272,10 +276,10 @@ chmod 755 /usr/local/bin/atlascode
 ## Quickstart
 
 ```sh
-atlascode                          # interactive terminal UI
+atlascode                           # interactive terminal UI
 atlascode -p "list the files in src and explain the SSE parser"
 echo "review the diff for bugs" | atlascode -p
-atlascode --list-models             # the gateway catalogue with tiers
+atlascode --list-models             # the configured provider catalogue
 atlascode serve --port 4096         # HTTP API instead of the UI
 atlascode update --check            # is this checkout behind its upstream?
 ```
@@ -284,71 +288,77 @@ atlascode update --check            # is this checkout behind its upstream?
 
 The first launch opens a welcome screen:
 
-1. **API key** - paste a key, or press Enter to skip. No key yet? Create one at
-   [app.zelapi.web.id/dashboard](https://app.zelapi.web.id/dashboard) (docs at
-   [zelapi.web.id/docs](https://zelapi.web.id/docs)). Some models are keyless,
-   and a key can be added later with `/key`.
-2. **Appearance** - choose the `dark` or `light` terminal palette (`↑`/`↓`,
+1. **Provider + API key** — pick a provider (OpenAI, Anthropic, Gemini,
+   DeepSeek, Ollama, OpenRouter, or a custom endpoint) and paste a key, or
+   press Enter to skip. Local providers like Ollama need no key. A key can
+   always be added later with `/apikey set <provider> <key>`.
+2. **Appearance** — choose the `dark` or `light` terminal palette (`↑`/`↓`,
    Enter to save, Esc to go back).
 
-Choices are written to `$ATLASCODE_HOME/atlascode.json` (default `~/.atlascode`) and
-the flow is not shown again once that file exists. Re-run it with `--onboard`,
-or skip it with `--no-onboarding`; `--theme dark|light` picks the palette
-directly.
+Choices are written to `$ATLASCODE_HOME/atlascode.json` (default `~/.atlascode`)
+and the flow is not shown again once that file exists. Re-run it with
+`--onboard`, or skip it with `--no-onboarding`; `--theme dark|light` picks the
+palette directly.
 
 ## Authentication
 
-The gateway is keyless for some models and requires a key for others
-(`requires_api_key` in the catalogue). Set a key when you have one:
+Each provider is configured independently. Set whichever keys you need:
 
 ```sh
-export ZELAPI_API_KEY=...
+export OPENAI_API_KEY=...
+export ANTHROPIC_API_KEY=...
+export GEMINI_API_KEY=...
+export DEEPSEEK_API_KEY=...
+export OPENROUTER_API_KEY=...
 ```
 
-Without a key atlascode sends a non-empty placeholder, which keyless models
-ignore, per the gateway docs.
+Local/keyless providers (Ollama, some custom endpoints) need no key.
 
-The key is stored in `$ATLASCODE_HOME/auth.json` (default `~/.atlascode/auth.json`,
-mode `0600`) under the `zelai` provider entry:
+Keys are stored in `$ATLASCODE_HOME/auth.json` (default `~/.atlascode/auth.json`,
+mode `0600`), one entry per provider:
 
 ```json
-{ "zelai": { "type": "api", "key": "zelai_..." } }
+{
+  "openai": { "type": "api", "key": "sk-..." },
+  "anthropic": { "type": "api", "key": "sk-ant-..." }
+}
 ```
 
-It can also come from `ZELAPI_API_KEY`, `--api-key`, or
-`provider.zelai.options.apiKey` in `atlascode.json` (a `{env:VAR}` reference is
-resolved). The key is never written into the repository.
+A key can also come from `--api-key`, or `provider.<id>.options.apiKey` in
+`atlascode.json` (a `{env:VAR}` reference is resolved). Keys are never written
+into the repository.
 
 ## Configuration (`atlascode.json`)
 
-Preferences follow the ZelAI client configuration schema
-(<https://zelapi.web.id/config.json>) in `$ATLASCODE_HOME/atlascode.json`. A
-`atlascode.json` in the workspace is layered on top of the global one, and
-legacy `config.json` files are migrated automatically (`config.json.migrated`).
+Preferences live in `$ATLASCODE_HOME/atlascode.json`. A `atlascode.json` in the
+workspace is layered on top of the global one, and legacy `config.json` files
+are migrated automatically (`config.json.migrated`).
 
 Precedence: **CLI flag → environment → project `atlascode.json` → global
 `atlascode.json` → default.**
 
 ```json
 {
-  "$schema": "https://zelapi.web.id/config.json",
-  "theme": { "name": "zelapi", "mode": "dark" },
-  "model": "zelai/mistral-5-nano",
-  "small_model": "zelai/agnes-3.0-flash",
+  "theme": { "name": "atlascode", "mode": "dark" },
+  "model": "openai/gpt-4o",
+  "small_model": "anthropic/claude-haiku",
   "provider": {
-    "zelai": {
-      "options": {
-        "baseURL": "https://zelapi.web.id/v1",
-        "apiKey": "{env:ZELAI_API_KEY}",
-        "timeout": 600000,
-        "headerTimeout": 60000
-      },
-      "models": {
-        "mistral-5-nano": { "name": "Mistral 5 Nano" }
-      }
-    },
     "openai": {
       "options": { "baseURL": "https://api.openai.com/v1", "apiKey": "{env:OPENAI_API_KEY}" }
+    },
+    "anthropic": {
+      "options": { "baseURL": "https://api.anthropic.com/v1", "apiKey": "{env:ANTHROPIC_API_KEY}" }
+    },
+    "ollama": {
+      "options": { "baseURL": "http://localhost:11434/v1" }
+    },
+    "custom": {
+      "options": {
+        "baseURL": "https://your-endpoint.example.com/v1",
+        "apiKey": "{env:CUSTOM_API_KEY}",
+        "timeout": 600000,
+        "headerTimeout": 60000
+      }
     }
   },
   "permission": { "edit": "ask", "bash": "allow" },
@@ -375,12 +385,11 @@ Precedence: **CLI flag → environment → project `atlascode.json` → global
 
 | Key | Meaning |
 | --- | --- |
-| `$schema` | Schema reference, kept verbatim. |
 | `theme` | Palette name or `{ name, mode }`; `mode` is `dark`, `light` or `system`. |
-| `model` | Default model, `provider/model` or a bare id (the prefix is stripped before calling the gateway). |
+| `model` | Default model, `provider/model` or a bare id (the prefix is stripped before calling the provider). |
 | `small_model` | Cheaper model for summaries and compaction. |
-| `provider.<id>.options` | `baseURL`, `apiKey` (literal or `{env:VAR}`), `timeout` (whole request, ms), `headerTimeout` (ms to first headers). Any OpenAI-compatible provider can be listed; `zelai` is the default. |
-| `provider.zelai.models` | Per-model metadata from `GET /v1/models`; `name` is used as the display name. |
+| `provider.<id>.options` | `baseURL`, `apiKey` (literal or `{env:VAR}`), `timeout` (whole request, ms), `headerTimeout` (ms to first headers). Any OpenAI/Anthropic-compatible provider can be listed. |
+| `provider.<id>.models` | Per-model metadata; `name` is used as the display name. |
 | `permission` | Tool-family permissions, see [Permissions](#permissions). |
 | `agent` | Agent definitions, see [Agents](#agents-and-sub-agents). |
 | `compaction` | `{ auto, threshold }`: summarize when the token estimate passes `threshold`. `autocompact: true` is shorthand. |
@@ -394,16 +403,13 @@ Precedence: **CLI flag → environment → project `atlascode.json` → global
 
 ## Models
 
-The catalogue comes from `GET /v1/models`:
+The catalogue is assembled from every configured provider:
 
-- On the ZelAI gateway, models whose id starts with `agnes` are **free**;
-  everything else is **pay-as-you-go** (`payg`). `/models` and
-  `--list-models` show the tier (other providers have no tier).
-- A model id is `provider/model` (`zelai/mistral-5-nano`, `openai/gpt-4o`);
+- A model id is `provider/model` (`openai/gpt-4o`, `anthropic/claude-sonnet`);
   the provider selects that provider's `baseURL`/`apiKey` and the prefix is
   stripped before the request. The picker groups models by provider and
   tolerates providers that are unreachable.
-- `provider.zelai.models.<id>.name` gives a display name, used in the header,
+- `provider.<id>.models.<id>.name` gives a display name, used in the header,
   footer, stats and picker.
 - `F2` / `Shift+F2` cycles models; `/model` or `Ctrl+X m` opens the picker;
   `/model <id>` switches directly. The choice is saved to `atlascode.json`.
@@ -427,7 +433,7 @@ Add or override agents in `atlascode.json`:
     "description": "reviews diffs",
     "prompt": "You review code carefully.",
     "mode": "primary",
-    "model": "zelai/agnes-3.0-flash",
+    "model": "anthropic/claude-haiku",
     "tools": { "write_file": false },
     "permission": { "bash": "ask" }
   }
@@ -575,11 +581,11 @@ previews one. Art supports `{role}` … `{/}` color tags (`{accent}`, `{warning}
 ## Sessions
 
 Every conversation is saved after each turn to
-`$ATLASCODE_HOME/sessions/<id>.json` (default `~/.atlascode/sessions`), titled after
-its first prompt and renameable with `/rename`. `/sessions` (or `Ctrl+O`, or
-`Ctrl+X l`) lists them newest first with age, message count and model;
-reopening one restores its whole transcript and tool history. In the picker,
-type to search, `Ctrl+D` deletes, Enter resumes.
+`$ATLASCODE_HOME/sessions/<id>.json` (default `~/.atlascode/sessions`), titled
+after its first prompt and renameable with `/rename`. `/sessions` (or
+`Ctrl+O`, or `Ctrl+X l`) lists them newest first with age, message count and
+model; reopening one restores its whole transcript and tool history. In the
+picker, type to search, `Ctrl+D` deletes, Enter resumes.
 
 Also: `/fork` copies the whole session, `/fork-from` forks from before a chosen
 message, `/revert` truncates the current session to before a chosen message
@@ -588,16 +594,16 @@ last changes.
 
 ## Stats, compaction and retries
 
-- **Stats**: the gateway's token usage is accumulated per session and shown at
-  the right of the status bar (`ctx`, total `in`, total `out`); `/stats` prints
-  the full breakdown. Usage is stored with the session.
+- **Stats**: token usage is accumulated per session and shown at the right of
+  the status bar (`ctx`, total `in`, total `out`); `/stats` prints the full
+  breakdown. Usage is stored with the session.
 - **Compaction**: `/compact` (or `Ctrl+X c`) asks the model to summarize the
   conversation and replaces the history with `system + summary`. With
   `compaction.auto` the same happens at the start of a turn once the token
   estimate passes `threshold`. `small_model` is used for the summary when set.
-- **Retries**: transient gateway failures (network errors, timeouts, 408, 429,
-  5xx) are retried **4 times, 30 seconds apart**. A stream that already showed
-  text is never replayed. The status bar shows `retrying in 30s (1/4)`.
+- **Retries**: transient provider failures (network errors, timeouts, 408,
+  429, 5xx) are retried **4 times, 30 seconds apart**. A stream that already
+  showed text is never replayed. The status bar shows `retrying in 30s (1/4)`.
 
 ## Interactive UI
 
@@ -628,7 +634,7 @@ Typing `/` opens the command menu above the prompt box; `↑`/`↓` move, `Tab` 
 | `/menu` | open the sidebar menu |
 | `/clear` | clear the transcript and conversation |
 | `/yolo` | toggle auto-approval of tool calls |
-| `/key [key]` | show or set the API key |
+| `/apikey` | manage provider API keys |
 | `/quit`, `/exit` | exit |
 
 Every picker is searchable: type to filter, `↑`/`↓` to move, `Enter` to choose,
@@ -677,7 +683,7 @@ Progress and tool activity stream to `stderr`, the final assistant response to
 | Method & path | Purpose |
 | --- | --- |
 | `GET /health` | liveness and version |
-| `GET /api/models` | the gateway catalogue |
+| `GET /api/models` | the configured provider catalogue |
 | `GET /api/sessions` | saved sessions |
 | `GET /api/sessions/:id` | one session, with its full history |
 | `DELETE /api/sessions/:id` | delete a session |
@@ -744,8 +750,8 @@ A submitted prompt starts `runTurn` (`src/agent/loop.ts`):
 1. If auto-compaction is on and the estimated history size is over the
    threshold, the history is summarized first (the new prompt is appended
    after, so it is never folded away).
-2. The history is sent to `POST /v1/chat/completions` with `stream: true` and
-   the tool schemas the agent may use.
+2. The history is sent to the active provider's chat-completions endpoint with
+   `stream: true` and the tool schemas the agent may use.
 3. The SSE stream (`src/api/sse.ts`) is parsed chunk by chunk; text and
    reasoning deltas go to the UI, tool-call fragments are accumulated by index
    into complete calls.
@@ -788,7 +794,7 @@ The client (`src/api/client.ts`) reads the response as an SSE stream. Before
 anything is shown, a failed request is retried by `src/retry.ts` (4 retries,
 30 s apart) for network errors, timeouts, 408, 429 and 5xx; after the first
 visible token it is never retried, to avoid duplicated output. `timeout` and
-`headerTimeout` from `provider.zelai.options` bound each attempt.
+`headerTimeout` from the active provider's options bound each attempt.
 
 ### 4. Persistence
 
@@ -812,14 +818,14 @@ src/
 ├─ index.ts          entry: TUI, headless (-p), --list-models, serve, update
 ├─ config.ts         CLI flags + environment
 ├─ settings.ts       atlascode.json + auth.json ($ATLASCODE_HOME)
-├─ models.ts         model tiers (agnes = free, the rest payg)
+├─ models.ts         provider model catalogue + tiers
 ├─ retry.ts          retry policy (4 retries, 30s)
 ├─ update.ts         git fast-forward updates
 ├─ server.ts         `atlascode serve`: HTTP/SSE surface
 ├─ api/
-│  ├─ types.ts       OpenAI-compatible wire types
+│  ├─ types.ts       OpenAI/Anthropic-compatible wire types
 │  ├─ sse.ts         incremental text/event-stream parser
-│  └─ client.ts      ZelClient: GET /models, POST /chat/completions
+│  └─ client.ts      ProviderClient: GET /models, POST /chat/completions
 ├─ agent/
 │  ├─ agents.ts      agent catalog (defaults + atlascode.json)
 │  ├─ compact.ts     summarize the conversation
@@ -832,12 +838,12 @@ src/
 │  ├─ types.ts       AtlascodePlugin hooks
 │  └─ load.ts        plugin loader
 ├─ session/
-│  └─ store.ts       JSON session store + metadata index
+│  └─ store.ts       SQLite session store + metadata index
 └─ ui/
    ├─ app.ts         OpenTUI layout, dialogs, key handling
    ├─ prompt.ts      the composer: multi-line input + prompt history
-   ├─ onboarding.ts  first-run welcome: API key + appearance
-   ├─ theme.ts       zelapi design tokens, dark and light palettes
+   ├─ onboarding.ts  first-run welcome: provider + key + appearance
+   ├─ theme.ts       design tokens, dark and light palettes
    ├─ art.ts         {role} art parser for watermarks
    ├─ keys.ts        keybinding matcher
    └─ brand.ts       the block-letter wordmark
@@ -858,7 +864,7 @@ bun run typecheck # tsc --noEmit
 bun run dev       # start the TUI from source
 ```
 
-The tests cover the SSE parser, the API client against a mock gateway, every
+The tests cover the SSE parser, the API client against a mock provider, every
 tool, the agent loop (sub-agents, permissions, auto-compaction), MCP over stdio
 and HTTP, plugins, settings/migration, the session store, the update logic and
 the serve endpoints. UI behavior is exercised by driving the real TUI in a PTY.
@@ -868,8 +874,14 @@ the serve endpoints. UI behavior is exercised by driving the real TUI in a PTY.
 | Symptom | Fix |
 | --- | --- |
 | `atlascode: command not found` | `~/.bun/bin` is not on `PATH`; use a wrapper in `/usr/local/bin` (see [Install](#install)). |
-| `That is not a ZelAI API key.` | The stored key is wrong or expired: set a new one with `/key <key>`, `--api-key`, or `ZELAPI_API_KEY`. |
-| `Model '…' is not available on this gateway.` | Check the id with `--list-models`; the catalogue may have changed. |
-| `retrying in 30s` | The gateway is failing transiently; atlascode retries 4 times before giving up. |
+| `Invalid API key for this provider.` | The stored key is wrong or expired: set a new one with `/apikey set <provider> <key>` or the matching `_API_KEY` env var. |
+| `Model '…' is not available for this provider.` | Check the id with `--list-models`; the catalogue may have changed. |
+| `retrying in 30s` | The provider is failing transiently; atlascode retries 4 times before giving up. |
 | Sandboxed shell refuses a path | File tools stay inside the workspace; use `bash` with the right permissions for anything outside. |
 | The UI is garbled | Use a truecolor terminal and a font with box-drawing glyphs. |
+
+---
+
+<p align="center">
+  <sub>built with Bun + OpenTUI</sub>
+</p>
