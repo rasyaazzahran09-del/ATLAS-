@@ -48,10 +48,6 @@
   <img src=".github/assets/permission-panel.png" alt="permission approval panel" width="49%" />
 </p>
 
-> Taro file screenshot/gif kamu sendiri di `.github/assets/` dengan nama persis
-> di atas (`banner.png`, `start.gif`, `tui.png`, `picker.png`, `dashboard.png`,
-> `permission-panel.png`). Markdown-nya udah kepasang, tinggal drop file aja.
-
 ---
 
 ## Jalankan di VPS (via Termius) & di Termux (HP langsung)
@@ -64,40 +60,65 @@
 
 Di aplikasi **Termius**: tap **+ (New Host)**, isi **Address** = IP VPS kamu,
 **Port** = `22`, **Username** = `root` (atau user VPS kamu), **Password/key**
-sesuai VPS, lalu connect. Setelah terminal VPS terbuka, jalankan:
+sesuai VPS, lalu connect. Setelah terminal VPS terbuka, jalankan tiap blok di
+bawah satu per satu.
+
+**1) Paket dasar + Bun**
 
 ```bash
 sudo apt-get update -y
 sudo apt-get install -y git curl unzip ca-certificates
 curl -fsSL https://bun.sh/install | bash
 export PATH="$HOME/.bun/bin:$PATH"
+```
+
+**2) Clone & install**
+
+```bash
 git clone https://github.com/USERNAME-GITHUB-KAMU/atlascode.git
 cd atlascode
 chmod +x install.sh start.sh doctor.sh update.sh backup.sh
 ./install.sh
 ```
 
-Isi API key (pilih salah satu cara):
+**3) Isi API key** — pilih salah satu:
 
 ```bash
+# cara A — lewat file .env
 nano .env        # tempel baris ini (ganti dengan key kamu): OPENAI_API_KEY=sk-xxxx
                  # simpan: Ctrl+O lalu Enter, keluar: Ctrl+X
-# --- atau tanpa edit file ---
-./start.sh repl  # lalu ketik: /provider key openai sk-xxxx  kemudian: /exit
 ```
 
-Jalankan Atlascode:
+```bash
+# cara B — tanpa edit file, langsung dari REPL
+./start.sh repl
+# lalu ketik: /apikey set openai sk-xxxx
+# lalu ketik: /exit
+```
+
+**4) Jalankan**
 
 ```bash
-./start.sh                          # TUI interaktif
-./start.sh repl                     # REPL: /help, /provider, /model, /sessions, /exit
-./start.sh serve                    # dashboard + API (di http://127.0.0.1:4096)
-./doctor.sh                         # cek runtime, provider, sandbox, error
-./backup.sh                         # backup config + .env + database session
+./start.sh            # TUI interaktif
+```
+
+```bash
+./start.sh repl       # REPL: /help, /model, /apikey, /sessions, /exit
+```
+
+```bash
+./start.sh serve      # dashboard + API (di http://127.0.0.1:4096)
+```
+
+**5) Perawatan rutin**
+
+```bash
+./doctor.sh                          # cek runtime, provider, sandbox, error
+./backup.sh                          # backup config + .env + database session
 git pull && bun install              # update ke versi terbaru dari GitHub
 ```
 
-Perintah slash baru (ketik di dalam `./start.sh repl`):
+**Perintah slash tambahan** (ketik di dalam `./start.sh repl`):
 
 ```text
 /upload project.zip                 # upload file/zip ke uploads/ (zip langsung diekstrak)
@@ -116,31 +137,54 @@ Perintah slash baru (ketik di dalam `./start.sh repl`):
 > `./start.sh serve --host 0.0.0.0 --port 4096`, dan isi token yang sama di
 > kolom token pada halaman dashboard. Jangan expose port tanpa token.
 
-Biar server tetap hidup setelah Termius ditutup, pakai `tmux`:
+**6) Biar server tetap hidup setelah Termius ditutup** — pakai `tmux`:
 
 ```bash
 sudo apt-get install -y tmux
-tmux new -s atlascode                # masuk sesi tmux
-cd atlascode && ./start.sh serve    # jalankan di dalam tmux
+tmux new -s atlascode                # masuk sesi tmux baru
+```
+
+```bash
+cd atlascode && ./start.sh serve    # jalankan di dalam sesi tmux
 # keluar tanpa mematikan server: tekan Ctrl+B lalu lepas, lalu tekan D
+```
+
+```bash
 tmux attach -t atlascode             # masuk lagi kapan saja
 ```
 
 ### B. Di Termux — langsung di HP (tanpa VPS)
 
-Buka aplikasi **Termux**, lalu jalankan berurutan:
+Buka aplikasi **Termux**, lalu jalankan tiap blok berurutan.
+
+**1) Paket dasar + Bun**
 
 ```bash
 pkg update -y
 pkg install -y git curl nano
 pkg install -y bun
 export PATH="$HOME/.bun/bin:$PATH"
+```
+
+**2) Clone & install**
+
+```bash
 git clone https://github.com/USERNAME-GITHUB-KAMU/atlascode.git
 cd atlascode
 chmod +x install.sh start.sh doctor.sh update.sh backup.sh
 ./install.sh
+```
+
+**3) Isi API key**
+
+```bash
 nano .env        # isi API key, contoh barisnya: OPENAI_API_KEY=sk-xxxx
                  # simpan: Ctrl+O lalu Enter, keluar: Ctrl+X
+```
+
+**4) Jalankan**
+
+```bash
 ./start.sh repl
 ```
 
@@ -153,11 +197,23 @@ Command sehari-hari di Termux (setiap kali buka Termux):
 
 ```bash
 cd ~/atlascode
+```
+
+```bash
 ./start.sh            # TUI interaktif
-./start.sh repl       # REPL (paling enak di HP): /provider, /model, /sessions, /exit
+```
+
+```bash
+./start.sh repl       # REPL (paling enak di HP): /model, /apikey, /sessions, /exit
+```
+
+```bash
 ./start.sh serve      # dashboard di http://127.0.0.1:4096 (buka di Chrome HP)
-./doctor.sh            # cek provider & error
-./backup.sh            # backup
+```
+
+```bash
+./doctor.sh               # cek provider & error
+./backup.sh               # backup
 git pull && bun install   # update dari GitHub
 ```
 
@@ -178,11 +234,18 @@ Opsional, agar proses tidak dimatikan Android saat layar terkunci:
 git remote add origin https://github.com/USERNAME-GITHUB-KAMU/atlascode.git
 git branch -M main
 git push -u origin main
-# username: isi username GitHub kamu
-# password: isi Personal Access Token GitHub (bukan password akun)
-# Cara buat token: github.com > Settings > Developer settings >
-# Personal access tokens > Tokens (classic) > Generate (centang "repo")
 ```
+
+   Waktu diminta login:
+
+   ```text
+   username: username GitHub kamu
+   password: Personal Access Token GitHub (bukan password akun)
+   ```
+
+   > Cara buat token: github.com → **Settings** → **Developer settings** →
+   > **Personal access tokens** → **Tokens (classic)** → **Generate**
+   > (centang `repo`).
 
 3. Update berikutnya cukup:
 
