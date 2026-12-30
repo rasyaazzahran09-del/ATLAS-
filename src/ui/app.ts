@@ -594,6 +594,7 @@ export async function runTui(config: Config): Promise<void> {
     });
   };
 
+
   const addRow = (label: string, value: string, role: ColorRole = "textSecondary"): void => {
     const row = new BoxRenderable(renderer, {
       flexDirection: "row",
@@ -981,7 +982,6 @@ export async function runTui(config: Config): Promise<void> {
     workspaceFileCache = files;
     return files;
   };
-
 
 
   const updateFileMenu = async (text: string): Promise<void> => {

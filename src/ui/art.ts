@@ -1,4 +1,3 @@
-
 import { StyledText, fg, type TextChunk } from "@opentui/core";
 import type { Theme } from "./theme.ts";
 
@@ -21,7 +20,7 @@ export function parseArt(art: string, base: ArtRole, colors: Theme): StyledText 
     if (text) chunks.push(fg(colors[role])(text));
   };
 
-  for (const match of art.matchAll(/\{(\/)?([a-zA-Z]*)\}/g)) {
+  for (const match of art.matchAll(/\{(\/?)([a-zA-Z]*)\}/g)) {
     push(art.slice(position, match.index));
     if (match[1]) role = base;
     else if (roles.has(match[2]!)) role = match[2] as ArtRole;
